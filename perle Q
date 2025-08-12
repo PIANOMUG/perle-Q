@@ -8,7 +8,1347 @@ import { Twitter, User, Brain, Trophy, MessageCircle, Sun, Moon, Zap, Clock, Tre
 const perleLogo = 'uploaded:perle logo.jpg-65b19d8f-c348-4c97-84f4-cc854beb2a3b';
 
 // IMPORTANT: These global variables are provided by the Canvas environment.
-…          </div>
+// Do not modify them.
+const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+// The expanded list of 50 questions for the quiz.
+// Each quiz will randomly select 10 questions from this pool.
+const allQuestions = [
+  {
+    question: "What was Perle's original company name before rebranding?",
+    options: ["Alpha AI", "KIVA AI", "Genesis Labs", "DataFlow Inc."],
+    answer: "KIVA AI",
+    explanation: "Perle rebranded from its original name, KIVA AI, in February 2025."
+  },
+  {
+    question: "How much total funding has Perle AI raised?",
+    options: ["$7M", "$8.5M", "$9M", "$17.5M"],
+    answer: "$17.5M",
+    explanation: "Perle has raised a total of $17.5M across two seed rounds."
+  },
+  {
+    question: "Who is the founder and CEO of Perle?",
+    options: ["Sajjad Abdoli", "Rima Al Shikh", "Ahmed Rashad", "Jeremy Wano"],
+    answer: "Ahmed Rashad",
+    explanation: "Ahmed Rashad is the founder and CEO of Perle."
+  },
+  {
+    question: "In what city is Perle AI headquartered?",
+    options: ["New York, NY", "San Francisco, CA", "Austin, TX", "London, UK"],
+    answer: "San Francisco, CA",
+    explanation: "Perle is headquartered in San Francisco, California."
+  },
+  {
+    question: "The new funding for Perle will be used to launch which new product?",
+    options: ["Perle Labs", "Perle Connect", "AI Vault", "Data Stream"],
+    answer: "Perle Labs",
+    explanation: "The new funding will be used to launch Perle Labs, a crypto-native ecosystem."
+  },
+  {
+    question: "What is the primary mission of Perle?",
+    options: [
+      "Building social media platforms",
+      "Delivering high-accuracy AI training data",
+      "Developing gaming software",
+      "Creating financial trading algorithms"
+    ],
+    answer: "Delivering high-accuracy AI training data",
+    explanation: "Perle's mission is to provide high-quality training and evaluation data for AI teams."
+  },
+  {
+    question: "From which industry did Perle's founder, Ahmed Rashad, come from before starting Perle?",
+    options: ["Finance", "Oil rigs", "Education", "Marketing"],
+    answer: "Oil rigs",
+    explanation: "Ahmed Rashad's profile mentions his experience from oil rigs to MIT and Scale AI."
+  },
+  {
+    question: "What is a key feature of the Perle Labs platform?",
+    options: [
+      "It is a social networking site",
+      "It is a crypto-native ecosystem",
+      "It is an e-commerce platform",
+      "It is a video streaming service"
+    ],
+    answer: "It is a crypto-native ecosystem",
+    explanation: "Perle Labs is described as a crypto-native ecosystem designed to transform how human input powers AI."
+  },
+  {
+    question: "Which of the following is NOT a core value of Perle mentioned in their company profile?",
+    options: [
+      "We are owners",
+      "We never split the difference",
+      "We are specific",
+      "We are always first"
+    ],
+    answer: "We are always first",
+    explanation: "The company values mentioned are 'We are owners', 'We never split the difference', and 'We are specific'."
+  },
+  {
+    question: "What does the name 'Perle' refer to?",
+    options: [
+      "A type of gem",
+      "A Latin word for 'wisdom'",
+      "'Pearls of Wisdom'",
+      "The founder's last name"
+    ],
+    answer: "'Pearls of Wisdom'",
+    explanation: "The name 'Perle' is taken from the expression 'Pearls of Wisdom'."
+  },
+  {
+    question: "Perle's $9M seed round in August 2025 was led by which firm?",
+    options: ["CoinFund", "Protagonist", "Framework Ventures", "HashKey"],
+    answer: "Framework Ventures",
+    explanation: "Framework Ventures led the most recent $9M seed round."
+  },
+  {
+    question: "What percentage of their time and resources do many AI teams spend on data management, according to Perle?",
+    options: ["20%", "40%", "60%", "Up to 80%"],
+    answer: "Up to 80%",
+    explanation: "According to Perle, teams can spend up to 80% of their resources on data management."
+  },
+  {
+    question: "The Perle platform supports which type of data?",
+    options: [
+      "Only text data",
+      "Multimodal data (audio, image, video)",
+      "Financial data only",
+      "Social media posts only"
+    ],
+    answer: "Multimodal data (audio, image, video)",
+    explanation: "The platform supports multimodal data like audio, image, and video."
+  },
+  {
+    question: "In which year was Perle originally founded?",
+    options: ["2022", "2023", "2024", "2025"],
+    answer: "2024",
+    explanation: "The company was founded as KIVA AI in March 2024."
+  },
+  {
+    question: "Which of these is a top competitor of Perle mentioned in the search results?",
+    options: ["Google", "Amazon", "Tech Mahindra", "Microsoft"],
+    answer: "Tech Mahindra",
+    explanation: "Tech Mahindra, EXL, and Quantiphi are listed as top competitors."
+  },
+  {
+    question: "What is the primary method Perle uses to ensure high-quality data?",
+    options: [
+      "AI-only automation",
+      "Low-skill gig workers",
+      "An expert-in-the-loop system",
+      "Crowdsourcing without vetting"
+    ],
+    answer: "An expert-in-the-loop system",
+    explanation: "Perle replaces generic vendors with 'expert-in-the-loop' pipelines."
+  },
+  {
+    question: "The Perle team is made up of veterans from which companies/institutions?",
+    options: [
+      "Google, Apple, Facebook",
+      "Scale AI, Meta, MIT, Berkeley",
+      "Netflix, Spotify, Hulu",
+      "Tesla, SpaceX, OpenAI"
+    ],
+    answer: "Scale AI, Meta, MIT, Berkeley",
+    explanation: "The founding team has experience from Scale AI, Meta, MIT, and Berkeley."
+  },
+  {
+    question: "Which type of learning is central to Perle's methodology?",
+    options: [
+      "Unsupervised learning",
+      "Reinforcement Learning from Human Feedback (RLHF)",
+      "Semi-supervised learning",
+      "Federated learning"
+    ],
+    answer: "Reinforcement Learning from Human Feedback (RLHF)",
+    explanation: "Reinforcement Learning from Human Feedback (RLHF) is a central part of Perle's approach."
+  },
+  {
+    question: "What does Perle Labs use to provide transparent payments and verifiable work histories?",
+    options: [
+      "PayPal",
+      "Bank transfers",
+      "Blockchain infrastructure and incentive design",
+      "Cash payments"
+    ],
+    answer: "Blockchain infrastructure and incentive design",
+    explanation: "Perle Labs leverages blockchain infrastructure and incentive design for transparency."
+  },
+  {
+    question: "Who led the pre-seed funding round for Perle in October 2024?",
+    options: ["Framework Ventures", "CoinFund", "Protagonist", "HashKey"],
+    answer: "CoinFund",
+    explanation: "CoinFund led the earlier $8.5M pre-seed round."
+  },
+  {
+    question: "What is the name of the AI model development ecosystem launched by Perle?",
+    options: ["AI Core", "Perle Labs", "AI Nexus", "Data Stream"],
+    answer: "Perle Labs",
+    explanation: "Perle Labs is the crypto-native ecosystem designed to transform human input for AI models."
+  },
+  {
+    question: "What is Perle's approach to data annotation?",
+    options: [
+      "Using only AI to annotate data",
+      "Crowdsourcing to a large, unvetted group",
+      "Using an expert-in-the-loop pipeline",
+      "Automated annotation without human oversight"
+    ],
+    answer: "Using an expert-in-the-loop pipeline",
+    explanation: "Perle's methodology focuses on high-quality, expert-driven data annotation."
+  },
+  {
+    question: "What is the total number of investors in Perle's two seed rounds?",
+    options: ["10", "12", "15", "More than 20"],
+    answer: "More than 20",
+    explanation: "The two funding rounds attracted more than 20 investors combined."
+  },
+  {
+    question: "What does the 'We are owners' core value at Perle signify?",
+    options: [
+      "That employees own company shares",
+      "A sense of personal responsibility and accountability",
+      "That the company is privately owned",
+      "That they own their data"
+    ],
+    answer: "A sense of personal responsibility and accountability",
+    explanation: "The value emphasizes taking full ownership and accountability for one's work."
+  },
+  {
+    question: "What is the approximate size of Perle's team?",
+    options: ["Less than 10", "11-50", "51-200", "More than 200"],
+    answer: "11-50",
+    explanation: "Company profiles suggest a team size in the range of 11-50 employees."
+  },
+  {
+    question: "Which of the following is an example of 'multimodal data' supported by Perle?",
+    options: ["Only text files", "Just images", "Audio, video, and text", "Spreadsheets only"],
+    answer: "Audio, video, and text",
+    explanation: "Multimodal data includes various types of media, such as audio, video, and text."
+  },
+  {
+    question: "How long has Perle been operating as a company as of August 2025?",
+    options: ["Less than a year", "About a year and a half", "Two years", "More than three years"],
+    answer: "About a year and a half",
+    explanation: "Founded in March 2024, the company is about a year and a half old as of August 2025."
+  },
+  {
+    question: "What type of customers does Perle primarily target?",
+    options: [
+      "Small businesses",
+      "Individual developers",
+      "AI and machine learning teams",
+      "Large e-commerce companies"
+    ],
+    answer: "AI and machine learning teams",
+    explanation: "Perle focuses on providing solutions for teams building and training AI models."
+  },
+  {
+    question: "What is the key differentiator of Perle's data solution?",
+    options: [
+      "It is the cheapest option on the market",
+      "It is the fastest for data delivery",
+      "It provides high-quality data from vetted experts, not low-skill workers",
+      "It offers unlimited data storage"
+    ],
+    answer: "It provides high-quality data from vetted experts, not low-skill workers",
+    explanation: "Perle distinguishes itself by using an 'expert-in-the-loop' system for superior data quality."
+  },
+  {
+    question: "The rebranding from KIVA AI to Perle was motivated by what?",
+    options: [
+      "A change in company ownership",
+      "A focus on a new market",
+      "To reflect a new strategy and mission",
+      "A legal dispute over the name"
+    ],
+    answer: "To reflect a new strategy and mission",
+    explanation: "The rebranding aimed to align the company's identity with its evolving strategy and mission."
+  },
+  {
+    question: "What is a benefit of using blockchain in Perle Labs?",
+    options: [
+      "Faster model training",
+      "Increased storage capacity",
+      "Transparent payments and verifiable work histories",
+      "Reduced energy consumption"
+    ],
+    answer: "Transparent payments and verifiable work histories",
+    explanation: "The blockchain infrastructure is used to ensure transparency and trust in the system."
+  },
+  {
+    question: "Which of the following describes Perle's business model?",
+    options: [
+      "Subscription-based for software",
+      "Selling physical products",
+      "A platform for high-quality data and human input",
+      "An ad-supported social network"
+    ],
+    answer: "A platform for high-quality data and human input",
+    explanation: "Perle's core business is providing a platform that connects human expertise with AI development."
+  },
+  {
+    question: "Who is the lead investor in Perle's second seed round of $9M?",
+    options: ["Framework Ventures", "CoinFund", "Protagonist", "HashKey"],
+    answer: "Framework Ventures",
+    explanation: "Framework Ventures led the most recent $9M round in August 2025."
+  },
+  {
+    question: "What is the primary goal of Reinforcement Learning from Human Feedback (RLHF)?",
+    options: [
+      "To train models without any human interaction",
+      "To align AI models with human values and intentions",
+      "To automatically generate training data",
+      "To speed up the training process by 10x"
+    ],
+    answer: "To align AI models with human values and intentions",
+    explanation: "RLHF is a method to guide AI models to perform tasks that are better aligned with human preferences."
+  },
+  {
+    question: "Perle is aiming to be a 'crypto-native' company. What does this mean?",
+    options: [
+      "They only accept crypto payments",
+      "Their core business is trading cryptocurrencies",
+      "They are built on blockchain technology and crypto-native principles",
+      "They only hire people from the crypto industry"
+    ],
+    answer: "They are built on blockchain technology and crypto-native principles",
+    explanation: "Being 'crypto-native' means the company's foundation and processes are built around blockchain technology."
+  },
+  {
+    question: "What is the total funding amount from the pre-seed round led by CoinFund?",
+    options: ["$7M", "$8.5M", "$9M", "$17.5M"],
+    answer: "$8.5M",
+    explanation: "The pre-seed funding round in October 2024 amounted to $8.5M."
+  },
+  {
+    question: "What does the core value 'We never split the difference' imply?",
+    options: [
+      "Avoiding compromises in negotiations",
+      "Always choosing one path over another",
+      "Commitment to finding the best solution, not just an easy one",
+      "Dividing work evenly among the team"
+    ],
+    answer: "Commitment to finding the best solution, not just an easy one",
+    explanation: "This value emphasizes a dedication to excellence and not settling for halfway solutions."
+  },
+  {
+    question: "The name 'Perle' is a nod to what?",
+    options: [
+      "A famous tech leader",
+      "A type of rare pearl",
+      "The phrase 'Pearls of Wisdom'",
+      "An ancient language"
+    ],
+    answer: "The phrase 'Pearls of Wisdom'",
+    explanation: "The name is a tribute to the human knowledge and wisdom that powers AI."
+  },
+  {
+    question: "What problem does Perle aim to solve for AI teams?",
+    options: [
+      "Lack of skilled developers",
+      "Inefficient data management and poor data quality",
+      "High costs of cloud computing",
+      "Slow internet speeds"
+    ],
+    answer: "Inefficient data management and poor data quality",
+    explanation: "Perle's mission is to provide better data solutions to solve these common AI development problems."
+  },
+  {
+    question: "What is the role of the 'expert-in-the-loop' system?",
+    options: [
+      "To provide continuous, low-quality data",
+      "To automate the entire data pipeline without human involvement",
+      "To ensure high-quality data through expert human review",
+      "To train models without any data"
+    ],
+    answer: "To ensure high-quality data through expert human review",
+    explanation: "Experts are integrated into the data pipeline to maintain a high standard of quality."
+  },
+  {
+    question: "Where can users find transparent payment information on Perle Labs?",
+    options: [
+      "In their email inbox",
+      "On a public ledger using blockchain",
+      "In a private database",
+      "By contacting customer support"
+    ],
+    answer: "On a public ledger using blockchain",
+    explanation: "Blockchain infrastructure provides a transparent and verifiable record of payments and work history."
+  },
+  {
+    question: "Which of the following is a key reason for Perle's rapid growth?",
+    options: [
+      "Viral marketing campaigns",
+      "Focus on low-cost solutions",
+      "Addressing the critical need for high-quality data in AI",
+      "Partnering with a single large corporation"
+    ],
+    answer: "Addressing the critical need for high-quality data in AI",
+    explanation: "The demand for high-quality data is a major driver of Perle's success."
+  },
+  {
+    question: "What kind of data workers does Perle Labs attract?",
+    options: [
+      "Anyone who wants to participate",
+      "Only software engineers",
+      "High-skilled experts and professionals",
+      "Low-skilled gig workers"
+    ],
+    answer: "High-skilled experts and professionals",
+    explanation: "The platform is designed to attract experts to provide high-quality input."
+  },
+  {
+    question: "Perle's business is centered around the idea that human input is essential for what?",
+    options: [
+      "Website design",
+      "High-accuracy AI training data",
+      "Financial market predictions",
+      "Social media content"
+    ],
+    answer: "High-accuracy AI training data",
+    explanation: "Perle's entire model is built on the belief that human input is crucial for developing accurate AI."
+  },
+  {
+    question: "The company's values are described as 'relentless' and 'specific'. What is the third value?",
+    options: [
+      "We are owners",
+      "We are flexible",
+      "We are adaptable",
+      "We are global"
+    ],
+    answer: "We are owners",
+    explanation: "'We are owners' is one of the three core values of the company."
+  },
+  {
+    question: "What is one of the primary goals of the Perle Labs platform?",
+    options: [
+      "To sell data to the public",
+      "To automate all data tasks",
+      "To provide a new way for human input to power AI models",
+      "To create a social network for AI enthusiasts"
+    ],
+    answer: "To provide a new way for human input to power AI models",
+    explanation: "Perle Labs is a crypto-native ecosystem for human input on AI models."
+  },
+  {
+    question: "Perle's founder studied at which prestigious university?",
+    options: ["Stanford University", "MIT", "Harvard University", "Caltech"],
+    answer: "MIT",
+    explanation: "Ahmed Rashad's profile mentions he is a graduate of MIT."
+  },
+  {
+    question: "What kind of AI is Perle's data primarily used for?",
+    options: [
+      "Generative AI and large language models",
+      "Basic chatbots",
+      "Image filters",
+      "Simple recommendation engines"
+    ],
+    answer: "Generative AI and large language models",
+    explanation: "The demand for high-quality data is particularly high for training advanced models like LLMs."
+  },
+  {
+    question: "In what month and year was the rebranding to Perle announced?",
+    options: ["March 2024", "October 2024", "February 2025", "August 2025"],
+    answer: "February 2025",
+    explanation: "The company rebranded from KIVA AI to Perle in February 2025."
+  },
+  {
+    question: "What is one of the key benefits for a worker on the Perle Labs platform?",
+    options: [
+      "Guaranteed weekly salary",
+      "Transparent and verifiable work history on a public ledger",
+      "Free access to company stock",
+      "Discounts on company products"
+    ],
+    answer: "Transparent and verifiable work history on a public ledger",
+    explanation: "The blockchain infrastructure allows for a permanent record of contributions."
+  },
+  {
+    question: "What does the term 'multimodal' mean in the context of Perle's data?",
+    options: [
+      "Multiple languages",
+      "Multiple types of data, such as text, images, and audio",
+      "Data from multiple countries",
+      "Data with multiple labels"
+    ],
+    answer: "Multiple types of data, such as text, images, and audio",
+    explanation: "Multimodal data refers to the use of different types of media in the same dataset."
+  },
+  {
+    question: "What is the primary purpose of Perle's new funding?",
+    options: [
+      "To hire a new CEO",
+      "To expand into the gaming industry",
+      "To launch Perle Labs and grow the team",
+      "To open new physical offices"
+    ],
+    answer: "To launch Perle Labs and grow the team",
+    explanation: "The new funding is specifically earmarked for launching Perle Labs and expanding the team."
+  },
+  {
+    question: "Who is the lead investor in Perle's $8.5M pre-seed round?",
+    options: ["Framework Ventures", "CoinFund", "Protagonist", "HashKey"],
+    answer: "CoinFund",
+    explanation: "CoinFund was the lead investor for the pre-seed round."
+  },
+  {
+    question: "What is the core idea behind the name 'Perle'?",
+    options: [
+      "The founder's last name",
+      "A type of rare gemstone",
+      "A symbol of human wisdom and knowledge",
+      "A tribute to a city in Europe"
+    ],
+    answer: "A symbol of human wisdom and knowledge",
+    explanation: "The name comes from 'Pearls of Wisdom,' representing the value of human expertise."
+  }
+];
+
+
+// Helper function to shuffle an array
+const shuffleArray = (array) => {
+  // Check if the input is an array to prevent errors
+  if (!Array.isArray(array)) {
+    console.error("Input to shuffleArray is not an array:", array);
+    return []; // Return an empty array to prevent further errors
+  }
+  // Create a shallow copy to avoid modifying the original array
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    // Correct array destructuring for swapping elements
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+};
+
+// Username Modal Component
+const UsernameModal = ({ show, onClose, onSave, currentUsername }) => {
+  const [newUsername, setNewUsername] = useState(currentUsername);
+
+  useEffect(() => {
+    setNewUsername(currentUsername);
+  }, [currentUsername]);
+
+  const handleSave = () => {
+    if (newUsername.trim()) {
+      onSave(newUsername.trim());
+    } else {
+      onSave('Anonymous');
+    }
+  };
+
+  if (!show) return null;
+
+  return (
+    <div className="fixed inset-0 bg-gray-950 bg-opacity-75 flex items-center justify-center z-50 p-4 transition-opacity duration-300">
+      <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl p-8 max-w-sm w-full relative transform scale-100 transition-transform duration-300">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+        >
+          <X className="w-5 h-5" />
+        </button>
+        <h2 className="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-50">Change Username</h2>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">Choose a name that will appear on the leaderboard.</p>
+        <input
+          type="text"
+          value={newUsername}
+          onChange={(e) => setNewUsername(e.target.value)}
+          placeholder="Enter a username..."
+          className="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-50 focus:outline-none focus:ring-2 focus:ring-orange-500 mb-4"
+        />
+        <button
+          onClick={handleSave}
+          className="w-full py-3 px-6 rounded-full font-semibold text-white bg-orange-600 hover:bg-orange-700 dark:bg-orange-500 dark:hover:bg-orange-600 transition-all active:scale-95"
+        >
+          Save Username
+        </button>
+      </div>
+    </div>
+  );
+};
+
+
+// Main App Component
+const App = () => {
+  const [quizState, setQuizState] = useState('start'); // 'start', 'playing', 'results', 'feedback', 'leaderboard'
+  const [questions, setQuestions] = useState([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(15); // Changed timer to 15 seconds
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [isCorrect, setIsCorrect] = useState(null);
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [userScore, setUserScore] = useState(null);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [adminAnalytics, setAdminAnalytics] = useState({ totalPlays: 0, totalScore: 0 });
+  const [leaderboardData, setLeaderboardData] = useState([]);
+  const [isAuthReady, setIsAuthReady] = useState(false);
+  const [quizStartTime, setQuizStartTime] = useState(null);
+  const [totalTime, setTotalTime] = useState(0);
+  const timerRef = useRef(null);
+
+  const [theme, setTheme] = useState('light'); // State for managing light/dark mode
+  
+  // New state for username and modal. Corrected to use a single state variable for the modal.
+  const [username, setUsername] = useState('Anonymous');
+  const [showUsernameModal, setShowUsernameModal] = useState(false);
+
+  // Firebase State
+  const [db, setDb] = useState(null);
+  const [auth, setAuth] = useState(null);
+  const [userId, setUserId] = useState(null);
+  
+  // Initialize Firebase and set up auth
+  useEffect(() => {
+    const initFirebase = async () => {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const firestore = getFirestore(app);
+        const firebaseAuth = getAuth(app);
+        setDb(firestore);
+        setAuth(firebaseAuth);
+        
+        if (initialAuthToken) {
+          await signInWithCustomToken(firebaseAuth, initialAuthToken);
+        } else {
+          await signInAnonymously(firebaseAuth);
+        }
+        
+        onAuthStateChanged(firebaseAuth, (user) => {
+          if (user) {
+            setUserId(user.uid);
+            console.log("Firebase: User is authenticated with UID:", user.uid);
+          } else {
+            setUserId(null);
+            console.log("Firebase: User is not authenticated.");
+          }
+          setIsAuthReady(true);
+        });
+      } catch (error) {
+        console.error("Firebase initialization or authentication error:", error);
+      }
+    };
+    initFirebase();
+  }, []);
+
+  // Fetch and update user data (including username) on auth change
+  useEffect(() => {
+    if (!isAuthReady || !db || !userId) return;
+
+    const userProfileRef = doc(db, 'artifacts', appId, 'users', userId, 'profile', 'data');
+    
+    // Fetch user profile data once
+    const fetchUserProfile = async () => {
+      try {
+        const docSnap = await getDoc(userProfileRef);
+        if (docSnap.exists() && docSnap.data().username) {
+          setUsername(docSnap.data().username);
+        } else {
+          // If no username exists, set a default and create the doc
+          const defaultUsername = `Player-${userId.substring(0, 4)}`;
+          setUsername(defaultUsername);
+          await setDoc(userProfileRef, { username: defaultUsername }, { merge: true });
+        }
+      } catch (error) {
+        console.error("Error fetching user profile:", error);
+      }
+    };
+
+    fetchUserProfile();
+  }, [isAuthReady, db, userId]);
+
+  // Save username to Firestore
+  const saveUsername = async (newUsername) => {
+    if (!db || !userId) {
+      console.error("Firestore not initialized or user not authenticated. Cannot save username.");
+      return;
+    }
+    const userProfileRef = doc(db, 'artifacts', appId, 'users', userId, 'profile', 'data');
+    try {
+      await setDoc(userProfileRef, { username: newUsername }, { merge: true });
+      setUsername(newUsername);
+      setShowUsernameModal(false);
+    } catch (error) {
+      console.error("Error saving username:", error);
+    }
+  };
+
+  // Fetch and update admin analytics in real-time using onSnapshot
+  useEffect(() => {
+    if (!isAuthReady || !db) return;
+    
+    console.log("Analytics useEffect: Attaching real-time listener for global stats.");
+    const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'quiz_stats', 'global_stats');
+
+    const unsubscribe = onSnapshot(statsRef, (docSnap) => {
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        setAdminAnalytics({
+          totalPlays: data.totalPlays || 0,
+          totalScore: data.totalScore || 0,
+        });
+      } else {
+        setAdminAnalytics({ totalPlays: 0, totalScore: 0 });
+        setDoc(statsRef, { totalPlays: 0, totalScore: 0 }).catch(e => console.error("Error initializing global stats:", e));
+      }
+    }, (error) => {
+      console.error("Error fetching analytics:", error);
+    });
+
+    return () => unsubscribe();
+  }, [isAuthReady, db]);
+
+  // Fetch and update leaderboard in real-time
+  useEffect(() => {
+    if (!isAuthReady || !db) return;
+    
+    console.log("Leaderboard useEffect: Attaching real-time listener.");
+    const leaderboardRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+    
+    const unsubscribe = onSnapshot(leaderboardRef, (querySnapshot) => {
+      const scores = [];
+      querySnapshot.forEach((doc) => {
+        scores.push({ id: doc.id, ...doc.data() });
+      });
+      // Sort scores in-memory as per instruction to avoid using `orderBy()`
+      scores.sort((a, b) => b.score - a.score);
+      setLeaderboardData(scores);
+    }, (error) => {
+      console.error("Error fetching leaderboard:", error);
+    });
+
+    return () => unsubscribe();
+  }, [isAuthReady, db]);
+  
+  // Handle timer logic
+  useEffect(() => {
+    if (quizState === 'playing' && timeLeft > 0) {
+      timerRef.current = setTimeout(() => {
+        setTimeLeft(timeLeft - 1);
+      }, 1000);
+    } else if (timeLeft === 0 && quizState === 'playing') {
+      // Time's up, save time taken and move to next question/results
+      const timeTaken = 15;
+      setTotalTime(prev => prev + timeTaken);
+      handleAnswer(null); 
+    }
+    return () => clearTimeout(timerRef.current);
+  }, [quizState, timeLeft]);
+
+  // Start the quiz
+  const startQuiz = () => {
+    console.log("Starting quiz. All questions:", allQuestions);
+    // Shuffle all questions and take the first 10
+    const shuffledQuestions = shuffleArray(allQuestions);
+    setQuestions(shuffledQuestions.slice(0, 10)); // Use a random subset of 10 questions
+    setQuizState('playing');
+    setCurrentQuestionIndex(0);
+    setScore(0);
+    setTimeLeft(15); 
+    setShowFeedback(false);
+    setSelectedOption(null);
+    setIsCorrect(null);
+    setShowConfetti(false);
+    setQuizStartTime(Date.now()); // Set the start time of the quiz
+    setTotalTime(0);
+  };
+
+  // Handle user's answer submission
+  const handleAnswer = (option) => {
+    const isCorrectAnswer = questions[currentQuestionIndex].answer === option;
+    setSelectedOption(option);
+    setIsCorrect(isCorrectAnswer);
+    setShowFeedback(true);
+    clearTimeout(timerRef.current);
+    
+    const timeTaken = 15 - timeLeft; // Calculate time taken for this question
+    setTotalTime(prev => prev + timeTaken);
+
+    if (isCorrectAnswer) {
+      setScore(score + 1);
+    }
+
+    setTimeout(() => {
+      if (currentQuestionIndex < questions.length - 1) {
+        setCurrentQuestionIndex(currentQuestionIndex + 1);
+        setTimeLeft(15);
+        setShowFeedback(false);
+        setSelectedOption(null);
+        setIsCorrect(null);
+      } else {
+        // End of quiz
+        const finalScore = score + (isCorrectAnswer ? 1 : 0);
+        setQuizState('results');
+        setUserScore(finalScore);
+        saveUserScore(finalScore);
+        setShowConfetti(true);
+      }
+    }, 2000); // Wait 2 seconds before moving to the next question or results page
+  };
+
+  // Save the user's score and update global analytics and leaderboard
+  const saveUserScore = async (finalScore) => {
+    if (!db || !userId) {
+      console.error("Firestore not initialized or user not authenticated. Cannot save score.");
+      return;
+    }
+    console.log("Saving user score and updating analytics.");
+    const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'quiz_stats', 'global_stats');
+    const userStatsRef = doc(db, 'artifacts', appId, 'users', userId, 'quiz_results', 'latest');
+    const userProfileRef = doc(db, 'artifacts', appId, 'users', userId, 'profile', 'data');
+    const leaderboardCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+    const userLeaderboardRef = doc(leaderboardCollectionRef, userId);
+
+    try {
+      // Update global stats
+      await updateDoc(statsRef, {
+        totalPlays: increment(1),
+        totalScore: increment(finalScore),
+      });
+
+      // Save user's personal score and performance metrics
+      await setDoc(userStatsRef, {
+        score: finalScore,
+        totalTime: totalTime,
+        accuracy: (finalScore / questions.length) * 100,
+        timestamp: new Date(),
+      }, { merge: true });
+      
+      // Update the user's username on their profile document
+      const userProfileSnap = await getDoc(userProfileRef);
+      const currentUsername = userProfileSnap.exists() ? userProfileSnap.data().username : `Player-${userId.substring(0,4)}`;
+      setUsername(currentUsername);
+
+      // Check if this is a new high score for the user and update the leaderboard
+      const leaderboardDoc = await getDoc(userLeaderboardRef);
+      if (!leaderboardDoc.exists() || leaderboardDoc.data().score < finalScore) {
+        await setDoc(userLeaderboardRef, {
+          userId: userId, 
+          username: currentUsername, // Save the username to the leaderboard
+          score: finalScore,
+          timestamp: new Date(),
+        });
+      }
+    } catch (error) {
+      console.error("Error updating analytics or leaderboard:", error);
+    }
+  };
+
+  const getRole = (score) => {
+    if (score === 10) return "Perle Director 🏆";
+    if (score >= 7) return "Perle Manager 🌟";
+    if (score >= 4) return "Perle Associate �";
+    return "Perle Intern 🐣";
+  };
+  
+  const totalQuestions = 10;
+  const finalPercentage = userScore ? ((userScore / totalQuestions) * 100).toFixed(0) : 0;
+  const averageTimePerQuestion = totalTime ? (totalTime / totalQuestions).toFixed(1) : 0;
+  const twitterShareUrl = userScore
+    ? `https://twitter.com/intent/tweet?text=I scored ${userScore} out of ${questions.length} on the Perle quiz and earned the role of ${getRole(userScore).split(' ')[0]}! Can you beat my score? #PerleAIQuiz`
+    : '#';
+  
+  const progressPercentage = (currentQuestionIndex / questions.length) * 100;
+  const averageScore = adminAnalytics.totalPlays > 0 ? (adminAnalytics.totalScore / adminAnalytics.totalPlays).toFixed(1) : 0;
+
+  // A confetti component for visual gamification
+  const Confetti = () => {
+    const [confetti, setConfetti] = useState([]);
+
+    useEffect(() => {
+      const newConfetti = Array.from({ length: 150 }, () => ({
+        x: Math.random() * 100,
+        y: Math.random() * -100,
+        rotation: Math.random() * 360,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+        delay: Math.random() * 2,
+        duration: Math.random() * 3 + 2,
+      }));
+      setConfetti(newConfetti);
+    }, []);
+
+    return (
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {confetti.map((c, i) => (
+          <div
+            key={i}
+            className="absolute"
+            style={{
+              left: `${c.x}vw`,
+              top: `${c.y}vh`,
+              width: '10px',
+              height: '10px',
+              backgroundColor: c.color,
+              borderRadius: '50%',
+              transform: `rotate(${c.rotation}deg)`,
+              animation: `confetti-fall ${c.duration}s linear ${c.delay}s infinite`,
+            }}
+          />
+        ))}
+        <style>{`
+          @keyframes confetti-fall {
+            0% {
+              transform: translateY(-100vh) rotate(0deg);
+              opacity: 1;
+            }
+            100% {
+              transform: translateY(200vh) rotate(1000deg);
+              opacity: 0.5;
+            }
+          }
+        `}</style>
+      </div>
+    );
+  };
+
+  const FeedbackForm = () => {
+    const [feedback, setFeedback] = useState('');
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
+    const handleSubmit = async (e) => {
+      e.preventDefault();
+      if (!feedback.trim()) return;
+      if (!db || !userId) {
+        console.error("Firestore not initialized or user not authenticated. Cannot submit feedback.");
+        return;
+      }
+
+      console.log("Submitting feedback to Firestore.");
+      const feedbackCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'feedback');
+      try {
+        // Corrected to use addDoc for a new document with an auto-generated ID
+        await addDoc(feedbackCollectionRef, {
+          feedback,
+          userId,
+          timestamp: new Date(),
+        });
+        setIsSubmitted(true);
+        setTimeout(() => {
+          setFeedback('');
+          setIsSubmitted(false);
+          setQuizState('start');
+        }, 3000); // Reset after 3 seconds
+      } catch (error) {
+        console.error("Error submitting feedback:", error);
+      }
+    };
+
+    return (
+      <div className="w-full max-w-xl p-8 bg-white dark:bg-gray-900 rounded-2xl shadow-xl flex flex-col items-center text-center">
+        <h2 className="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-50">We Value Your Feedback!</h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-6">Let us know what you think of the quiz or suggest improvements.</p>
+        <form onSubmit={handleSubmit} className="w-full">
+          <textarea
+            value={feedback}
+            onChange={(e) => setFeedback(e.target.value)}
+            className="w-full p-4 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 mb-4 text-gray-700 dark:text-gray-50"
+            rows="5"
+            placeholder="Type your feedback here..."
+            disabled={isSubmitted}
+          />
+          <button
+            type="submit"
+            disabled={isSubmitted || !feedback.trim()}
+            className={`w-full py-3 px-6 rounded-full font-semibold text-white transition-colors ${
+              isSubmitted
+                ? 'bg-green-500 cursor-not-allowed'
+                : 'bg-orange-600 hover:bg-orange-700 dark:bg-orange-500 dark:hover:bg-orange-600 active:scale-95'
+            }`}
+          >
+            {isSubmitted ? 'Feedback Submitted! Thank you.' : 'Submit Feedback'}
+          </button>
+        </form>
+      </div>
+    );
+  };
+  
+  const Leaderboard = () => {
+    return (
+      <div className="w-full max-w-2xl p-8 bg-white dark:bg-gray-900 rounded-3xl shadow-2xl flex flex-col items-center text-center">
+        <h2 className="text-4xl font-extrabold mb-6 text-gray-800 dark:text-gray-50">Leaderboard</h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-8">Top players who have proven their knowledge on Perle.</p>
+        
+        <div className="w-full space-y-4">
+          {leaderboardData.length > 0 ? (
+            leaderboardData.map((entry, index) => (
+              <div
+                key={entry.id}
+                className={`p-4 rounded-xl flex items-center justify-between shadow-md transition-all duration-300 transform hover:scale-105
+                  ${index === 0 ? 'bg-yellow-100 dark:bg-yellow-900 border-2 border-yellow-400' :
+                    index === 1 ? 'bg-gray-100 dark:bg-gray-800 border-2 border-gray-400' :
+                    index === 2 ? 'bg-amber-100 dark:bg-amber-900 border-2 border-amber-400' :
+                    'bg-gray-50 dark:bg-gray-950'
+                  }
+                `}
+              >
+                <div className="flex items-center space-x-4">
+                  <span className={`text-xl font-bold ${index < 3 ? 'text-gray-900 dark:text-gray-50' : 'text-gray-700 dark:text-gray-200'}`}>
+                    {index + 1}.
+                  </span>
+                  <div className="text-left">
+                    <p className="font-bold text-lg text-gray-900 dark:text-gray-50">
+                      {entry.username || `Player-${entry.id.substring(0, 4)}`}
+                      {entry.id === userId && <span className="font-normal text-sm text-gray-500 dark:text-gray-400 ml-2">(You)</span>}
+                    </p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 break-all">
+                      {entry.userId}
+                    </p>
+                  </div>
+                </div>
+                <div className="text-2xl font-extrabold text-orange-600">
+                  {entry.score}
+                </div>
+              </div>
+            ))
+          ) : (
+            <p className="text-gray-500 dark:text-gray-400 italic">No one has played yet. Be the first!</p>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  // Render different components based on quiz state
+  const renderQuizContent = () => {
+    switch (quizState) {
+      case 'start':
+        return (
+          <div className="flex flex-col items-center justify-center p-8 text-center rounded-xl">
+            <div className="bg-gradient-to-br from-orange-500 to-red-600 p-8 md:p-12 rounded-3xl shadow-2xl text-white max-w-3xl w-full">
+                <div className="flex justify-center items-center mb-6">
+                    <img src={perleLogo} alt="Perle Logo" className="w-40 h-auto animate-fade-in" />
+                </div>
+                <h1 className="text-4xl md:text-6xl font-bold mb-4 animate-fade-in">
+                    Welcome to the Perle Quiz!
+                </h1>
+                <p className="text-lg md:text-xl font-medium mb-8 opacity-90 animate-fade-in-slow">
+                    Test your knowledge on the company, its mission, and its technology.
+                </p>
+                <div className="flex flex-col space-y-4">
+                  <a
+                    href="https://www.perle.ai/company"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-full font-extrabold text-lg bg-white bg-opacity-20 text-white shadow-md hover:bg-opacity-30 transition-all duration-300 transform hover:scale-105 active:scale-95 group"
+                  >
+                    <Lightbulb className="w-6 h-6 group-hover:text-yellow-300 transition-colors duration-300" />
+                    <span>Learn about Perle AI</span>
+                  </a>
+                  <button
+                    onClick={startQuiz}
+                    className="bg-white text-orange-600 px-10 py-5 rounded-full text-xl font-extrabold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95 animate-pulse-light"
+                  >
+                    Take a Quiz
+                  </button>
+                </div>
+            </div>
+
+            <div className="mt-12 w-full max-w-xl">
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-50 mb-4 text-center">Quiz Stats</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md text-center">
+                  <p className="text-4xl font-extrabold text-orange-600">{adminAnalytics.totalPlays}</p>
+                  <p className="text-gray-500 dark:text-gray-400 font-medium mt-2">Total Plays</p>
+                </div>
+                <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md text-center">
+                  <p className="text-4xl font-extrabold text-orange-600">{averageScore}</p>
+                  <p className="text-gray-500 dark:text-gray-400 font-medium mt-2">Average Score</p>
+                </div>
+              </div>
+              <p className="text-xs text-gray-400 mt-6 text-center break-all">User ID: <span className="font-mono">{userId}</span></p>
+            </div>
+            
+          </div>
+        );
+
+      case 'playing':
+        const currentQuestion = questions[currentQuestionIndex];
+        return (
+          <div className="w-full max-w-4xl flex flex-col items-center px-4 sm:px-6">
+            {/* Progress and Timer */}
+            <div className="w-full flex items-center justify-between mb-8">
+              <div className="text-gray-600 dark:text-gray-400 font-semibold">
+                Question {currentQuestionIndex + 1} of {questions.length}
+              </div>
+              <div className="flex items-center space-x-2 text-orange-600 dark:text-orange-400 font-bold text-lg bg-orange-100 dark:bg-orange-950 px-4 py-2 rounded-full shadow-inner">
+                <Zap className="w-5 h-5 animate-bounce-slow" />
+                <span>Time Left:</span>
+                <span className="w-8 text-center">{timeLeft}s</span>
+              </div>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2.5 mb-8">
+              <div
+                className="bg-orange-500 h-2.5 rounded-full transition-all duration-500 ease-in-out"
+                style={{ width: `${progressPercentage}%` }}
+              ></div>
+            </div>
+
+            {/* Question Card */}
+            <div className="w-full bg-white dark:bg-gray-900 rounded-3xl shadow-xl p-6 sm:p-10 transition-all duration-300 transform hover:scale-105">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-gray-800 dark:text-gray-50 mb-8 leading-tight">
+                {currentQuestion.question}
+              </h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                {/* The options are now rendered in their original order, without shuffling */}
+                {currentQuestion.options.map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => !showFeedback && handleAnswer(option)}
+                    disabled={showFeedback}
+                    className={`
+                      w-full text-left p-4 sm:p-6 rounded-2xl font-bold transition-all duration-300 border-4
+                      ${showFeedback && selectedOption === option
+                        ? (isCorrect ? 'bg-green-100 dark:bg-green-900 border-green-500 dark:border-green-700 text-green-800 dark:text-green-200' : 'bg-red-100 dark:bg-red-900 border-red-500 dark:border-red-700 text-red-800 dark:text-red-200')
+                        : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-50 hover:bg-gray-100 dark:hover:bg-gray-700'
+                      }
+                      ${showFeedback ? 'cursor-not-allowed' : 'cursor-pointer'}
+                      shadow-md hover:shadow-lg
+                    `}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+
+              {showFeedback && (
+                <div
+                  className={`mt-8 p-6 rounded-2xl font-semibold text-center transition-all duration-300 transform scale-100
+                  ${isCorrect ? 'bg-green-50 dark:bg-green-950 text-green-800 dark:text-green-100 border-2 border-green-200 dark:border-green-800' : 'bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-100 border-2 border-red-200 dark:border-red-800'}`}
+                >
+                  <span className="text-2xl font-extrabold block mb-2">{isCorrect ? 'Correct! 🎉' : 'Incorrect. 😕'}</span>
+                  <p className="font-normal text-gray-700 dark:text-gray-300">{currentQuestion.explanation}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+
+      case 'results':
+        return (
+          <div className="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-3xl shadow-2xl relative overflow-hidden max-w-xl w-full">
+            <h2 className="text-4xl sm:text-5xl font-bold text-gray-800 dark:text-gray-50 mb-4">Quiz Complete!</h2>
+            <p className="text-gray-700 dark:text-gray-300 text-xl mb-2 font-medium">Your Score:</p>
+            <p className="text-6xl sm:text-8xl font-extrabold text-orange-600 mb-4 drop-shadow-lg animate-pulse">
+              {userScore} / {questions.length}
+            </p>
+            <p className="text-3xl font-bold text-gray-700 dark:text-gray-300 mb-8">{finalPercentage}%</p>
+            
+            {/* New Breakdown Section */}
+            <div className="w-full p-4 mb-8 bg-gray-100 dark:bg-gray-800 rounded-2xl shadow-inner">
+                <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-50 mb-4">Your Performance Breakdown</h3>
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 bg-white dark:bg-gray-900 rounded-xl shadow-md flex flex-col items-center">
+                        <Clock className="w-8 h-8 text-orange-600 mb-2" />
+                        <p className="text-2xl font-extrabold text-gray-800 dark:text-gray-50">{averageTimePerQuestion}s</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Avg Time / Question</p>
+                    </div>
+                    <div className="p-4 bg-white dark:bg-gray-900 rounded-xl shadow-md flex flex-col items-center">
+                        <TrendingUp className="w-8 h-8 text-orange-600 mb-2" />
+                        <p className="text-2xl font-extrabold text-gray-800 dark:text-gray-50">{finalPercentage}%</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Accuracy</p>
+                    </div>
+                </div>
+            </div>
+
+            <p className="text-xl font-bold text-gray-700 dark:text-gray-300 mb-8">Your Role: <span className="text-orange-600">{getRole(userScore)}</span></p>
+
+            {showConfetti && (
+              <div className="absolute inset-0 z-0">
+                <Confetti />
+              </div>
+            )}
+            <div className="flex flex-col sm:flex-row gap-4 mt-4 z-10 w-full px-4">
+              <button
+                onClick={() => setQuizState('start')}
+                className="flex-1 px-6 py-4 text-lg font-bold text-white bg-orange-600 rounded-full shadow-lg hover:bg-orange-700 dark:bg-orange-500 dark:hover:bg-orange-600 transition-all transform hover:scale-105 active:scale-95"
+              >
+                Retake Quiz
+              </button>
+              <a
+                href={twitterShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center px-6 py-4 text-lg font-bold text-white bg-black rounded-full shadow-lg hover:bg-gray-800 transition-all transform hover:scale-105 active:scale-95"
+              >
+                <Twitter className="w-5 h-5 mr-2" /> Share on X
+              </a>
+            </div>
+          </div>
+        );
+      
+      case 'leaderboard':
+        return <Leaderboard />;
+
+      case 'feedback':
+        return <FeedbackForm />;
+        
+      default:
+        return null;
+    }
+  };
+
+  const toggleTheme = () => {
+    setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
+
+  const navButtonClass = (pageState) => {
+    const baseClass = "p-2 rounded-full text-gray-500 dark:text-gray-400 transition-colors";
+    const activeClass = "bg-gray-200 dark:bg-gray-700 text-orange-600 dark:text-orange-500 hover:bg-gray-300 dark:hover:bg-gray-600";
+    const inactiveClass = "hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-orange-600";
+    return `${baseClass} ${quizState === pageState ? activeClass : inactiveClass}`;
+  };
+
+  const desktopNavClass = (pageState) => {
+    const baseClass = "text-gray-600 dark:text-gray-300 font-semibold transition-colors flex items-center space-x-2";
+    const activeClass = "text-orange-600 dark:text-orange-400 border-b-2 border-orange-600 pb-1";
+    const inactiveClass = "hover:text-orange-600";
+    return `${baseClass} ${['start', 'playing', 'results'].includes(quizState) && pageState === 'start' ? activeClass :
+                           quizState === pageState ? activeClass : inactiveClass}`;
+  };
+
+  return (
+    <div className={`${theme === 'dark' ? 'dark' : ''}`}>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col font-sans text-gray-800 dark:text-gray-50 relative overflow-hidden">
+        
+        {/* Custom CSS for Animations */}
+        <style>{`
+          @keyframes fade-in {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @keyframes fade-in-slow {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @keyframes pulse-light {
+            0%, 100% {
+              transform: scale(1);
+              box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            50% {
+              transform: scale(1.05);
+              box-shadow: 0 20px 25px -5px rgba(255, 126, 0, 0.3), 0 10px 10px -5px rgba(255, 126, 0, 0.2);
+            }
+          }
+          @keyframes bounce-slow {
+             0%, 100% { transform: translateY(-15%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+             50% { transform: translateY(0); animation-timing-function: cubic-bezier(0,0,0.2,1); }
+          }
+          .animate-fade-in { animation: fade-in 0.8s ease-out; }
+          .animate-fade-in-slow { animation: fade-in-slow 1.2s ease-out; }
+          .animate-pulse-light { animation: pulse-light 2s infinite cubic-bezier(0.4, 0, 0.6, 1); }
+          .animate-bounce-slow { animation: bounce-slow 2s infinite; }
+          
+          /* New animation for the floating background logo */
+          @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+          }
+          .animate-float {
+            animation: float 8s ease-in-out infinite;
+          }
+        `}</style>
+
+        {/* Animated Background Logo */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 opacity-10 dark:opacity-20 pointer-events-none">
+          <img src={perleLogo} alt="Perle Background Logo" className="w-[400px] h-auto animate-float" />
+        </div>
+        
+        {/* Username Modal */}
+        <UsernameModal
+          show={showUsernameModal}
+          onClose={() => setShowUsernameModal(false)}
+          onSave={saveUsername}
+          currentUsername={username}
+        />
+        
+        {/* Header (Top Bar) */}
+        <header className="w-full bg-white dark:bg-gray-900 shadow-md z-20 sticky top-0">
+          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <img src={perleLogo} alt="Perle Logo" className="w-8 h-8 object-contain" />
+              <h1 className="text-2xl font-extrabold text-gray-900 dark:text-gray-50">Perle Quiz</h1>
+            </div>
+            
+            {/* Mobile Nav Button */}
+            <nav className="flex md:hidden items-center space-x-4">
+              <button onClick={() => setQuizState('start')} className={navButtonClass('start')}>
+                <Brain className="w-6 h-6" />
+              </button>
+              <button onClick={() => setQuizState('leaderboard')} className={navButtonClass('leaderboard')}>
+                <Trophy className="w-6 h-6" />
+              </button>
+              <button onClick={() => setQuizState('feedback')} className={navButtonClass('feedback')}>
+                <MessageCircle className="w-6 h-6" />
+              </button>
+            </nav>
+
+            {/* Desktop Nav */}
+            <nav className="hidden md:flex items-center space-x-6">
+              <button onClick={() => setQuizState('start')} className={desktopNavClass('start')}>
+                <Brain className="w-5 h-5" />
+                <span>Home</span>
+              </button>
+              <button onClick={() => setQuizState('leaderboard')} className={desktopNavClass('leaderboard')}>
+                <Trophy className="w-5 h-5" />
+                <span>Leaderboard</span>
+              </button>
+              <button onClick={() => setQuizState('feedback')} className={desktopNavClass('feedback')}>
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Feedback</span>
+              </button>
+            </nav>
+            
+            <div className="flex items-center space-x-4">
+              <button onClick={toggleTheme} className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                {theme === 'light' ? <Moon className="w-6 h-6" /> : <Sun className="w-6 h-6" />}
+              </button>
+              <div
+                onClick={() => setShowUsernameModal(true)}
+                className="flex items-center space-x-2 bg-gray-200 dark:bg-gray-800 rounded-full px-2 py-1 cursor-pointer hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors group"
+              >
+                <User className="w-6 h-6 text-gray-500 dark:text-gray-400" />
+                <span className="hidden md:block text-sm font-semibold text-gray-600 dark:text-gray-300 group-hover:text-orange-600 group-hover:dark:text-orange-400 transition-colors">{username}</span>
+                <Edit className="w-4 h-4 text-gray-500 dark:text-gray-400 group-hover:text-orange-600 group-hover:dark:text-orange-400 transition-colors" />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Content Area */}
+        <main className="flex-1 flex items-center justify-center py-12 px-4 md:px-8 z-10">
+          {renderQuizContent()}
+        </main>
+
+        {/* Footer */}
+        <footer className="w-full bg-white dark:bg-gray-900 shadow-inner mt-auto z-10">
+          <div className="container mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-4 md:space-y-0">
+            <div className="text-gray-500 dark:text-gray-400 text-sm">
+              &copy; {new Date().getFullYear()} Perle Quiz. All rights reserved.
+            </div>
+            <div className="flex items-center justify-center space-x-6">
+              <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-orange-600 transition-colors">About</a>
+              <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-orange-600 transition-colors">Contact</a>
+              <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-orange-600 transition-colors">Privacy Policy</a>
+            </div>
+            <div className="flex items-center justify-center space-x-4">
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 dark:text-gray-400 hover:text-orange-600 transition-colors">
+                <Twitter className="w-6 h-6" />
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 dark:text-gray-400 hover:text-orange-600 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-4 5.5-7.5 5.5-10a5.5 5.5 0 0 0-1.5-3.5C18 2.5 16.5 2.5 15.5 3c-1.2.5-2 1.5-2.5 3c-.5 1.5-1 2-2.5 3-1.5 1-2 1.5-2.5 3.5c-.5 1-1 2-2.5 3.5C7 18 5 18.5 5 18.5a.5.5 0 0 0-.5.5v2a.5.5 0 0 0 .5.5h2.5c.5 0 .5-.5.5-1.5 0-.5.5-.5.5-.5.5-.5 1-.5 1.5-.5h.5c.5 0 1 .5 1.5.5.5 0 1 0 1.5.5.5 0 .5.5 1 1.5 0 1.5 0 1.5.5 1.5h2.5c.5 0 .5-.5.5-.5V22h-1c-.5 0-.5-.5-.5-.5z"/></svg>
+              </a>
+            </div>
+          </div>
         </footer>
       </div>
     </div>
