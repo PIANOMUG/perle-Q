@@ -1,0 +1,19 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { initializeApp } from 'firebase/app';
+import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from 'firebase/auth';
+import { getFirestore, doc, setDoc, updateDoc, onSnapshot, collection, increment, getDoc, addDoc } from 'firebase/firestore';
+import { Twitter, User, Brain, Trophy, MessageCircle, Sun, Moon, Zap, Clock, TrendingUp, Lightbulb, Edit, X } from 'lucide-react';
+
+// This constant now uses the unique identifier for the uploaded image file.
+const perleLogo = 'uploaded:perle logo.jpg-65b19d8f-c348-4c97-84f4-cc854beb2a3b';
+
+// IMPORTANT: These global variables are provided by the Canvas environment.
+…          </div>
+        </footer>
+      </div>
+    </div>
+  );
+};
+
+export default App;
+�
